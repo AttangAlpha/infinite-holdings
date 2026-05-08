@@ -1,0 +1,374 @@
+.satisfaction {
+  padding: 6rem 0 6rem;
+  position: relative;
+}
+
+.sat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: self-start;
+}
+
+.sat-visual {
+  position: relative;
+  aspect-ratio: 3/2;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+}
+
+.sat-visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: middle;
+}
+
+.sat-visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 20%, rgba(0, 0, 0, 0.7));
+  pointer-events: none;
+}
+
+.sat-chats {
+  position: absolute;
+  bottom: 30px;
+  left: 30px;
+  right: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 2;
+}
+
+.sat-chat {
+  padding: 11px 18px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 260px;
+  animation: bubble-in 0.6s var(--ease-out) both;
+  backdrop-filter: blur(12px);
+}
+
+.sat-chat:nth-child(1) {
+  animation-delay: 0.2s;
+}
+
+.sat-chat:nth-child(2) {
+  animation-delay: 0.5s;
+}
+
+.sat-chat:nth-child(3) {
+  animation-delay: 0.8s;
+}
+
+.sat-chat.me {
+  align-self: flex-end;
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+  color: var(--bg);
+  border-bottom-right-radius: 6px;
+  font-weight: 600;
+}
+
+.sat-chat.them {
+  align-self: flex-start;
+  background: rgba(26, 26, 26, 0.92);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 6px;
+}
+
+.sat-chat-heart {
+  color: var(--gold);
+}
+
+.sat-chat.me .sat-chat-heart {
+  color: var(--alert);
+}
+
+/* Experience badge */
+.sat-exp-badge {
+  position: absolute;
+  bottom: 28px;
+  height: fit-content;
+  left: 28px;
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+  color: var(--bg);
+  padding: 18px 22px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-gold-lg);
+  z-index: 2;
+  animation: float 5s ease-in-out infinite;
+}
+
+.sat-exp-badge-num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+.sat-exp-badge-text {
+  font-size: 0.72rem;
+  font-weight: 600;
+  margin-top: 4px;
+  max-width: 110px;
+  line-height: 1.25;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.sat-check-chip {
+  position: absolute;
+  top: 28px;
+  right: 28px;
+  background: rgba(26, 26, 26, 0.9);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-strong);
+  border-radius: 100px;
+  padding: 8px 16px 8px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ink);
+  z-index: 2;
+  /* animation: float 4s ease-in-out infinite 0.5s; */
+}
+
+.sat-check-icon {
+  width: 22px;
+  height: 22px;
+  background: var(--success);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+}
+
+/* RIGHT */
+.sat-content {
+  position: relative;
+}
+
+.sat-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4.5vw, 2.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink-header);
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.sat-title span {
+  /* display: inline-block; */
+  /* width: 100%; */
+  /* font-style: italic; */
+  font-weight: 600;
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.sat-lead {
+  color: var(--ink-soft-text);
+  font-size: 1rem;
+  line-height: 1.75;
+  margin-bottom: 36px;
+  max-width: 500px;
+}
+
+.sat-pill-wrap {
+  margin-bottom: 20px;
+}
+
+/* Accordion */
+.sat-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sat-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: all 0.4s var(--ease);
+}
+
+.sat-item.open {
+  border-color: var(--border-strong);
+  background: var(--bg-3);
+  box-shadow: var(--shadow);
+}
+
+.sat-item-header {
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  gap: 16px;
+}
+
+.sat-item-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink-header);
+}
+
+.sat-item-icon {
+  width: 34px;
+  height: 34px;
+  background: var(--gold-muted);
+  color: var(--gold);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.3s var(--ease);
+}
+
+.sat-item.open .sat-item-icon {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+.sat-item-toggle {
+  width: 32px;
+  height: 32px;
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-header);
+  transition: all 0.3s var(--ease);
+  flex-shrink: 0;
+}
+
+.sat-item.open .sat-item-toggle {
+  background: var(--gold);
+  color: var(--bg);
+  transform: rotate(45deg);
+  border-color: var(--gold);
+}
+
+.sat-item-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s var(--ease);
+}
+
+.sat-item.open .sat-item-body {
+  max-height: 220px;
+}
+
+.sat-item-body-inner {
+  padding: 0 22px 22px 68px;
+  color: var(--ink-soft-text);
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 1024px) {
+  .sat-grid {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  .sat-visual {
+    max-width: 520px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .sat-visual {
+    aspect-ratio: 6/3;
+    width: 100%;
+    max-width: none;
+  }
+
+  .sat-exp-badge {
+    bottom: 16px;
+    left: 16px;
+    padding: 14px 16px;
+  }
+
+  .sat-exp-badge-num {
+    font-size: 2rem;
+  }
+
+  .sat-check-chip {
+    top: 16px;
+    right: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .satisfaction {
+    padding: 4rem 0 0;
+  }
+
+  .sat-item-body-inner {
+    padding-left: 22px;
+  }
+}
+
+@media (max-width: 550px) {
+  .sat-visual {
+    aspect-ratio: 4/3;
+  }
+}
+
+@media (max-width: 425px) {
+  .sat-visual {
+    aspect-ratio: 3/3;
+  }
+
+  .sat-exp-badge {
+    bottom: 14px;
+    left: 14px;
+    padding: 10px 12px;
+  }
+
+  .sat-exp-badge-num {
+    font-size: 1.8rem;
+  }
+
+  .sat-check-chip {
+    top: 14px;
+    right: 14px;
+  }
+
+  .sat-item-title {
+    font-size: 14px;
+  }
+
+  .sat-item-header {
+    padding: 16px 16px;
+  }
+}

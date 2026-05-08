@@ -1,0 +1,134 @@
+.mv-section {
+  padding: 80px 0;
+  background: var(--bg-2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.mv-shell {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.mv-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 50px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s var(--ease);
+}
+
+.mv-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-strong);
+}
+
+.mv-card.gold {
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+  color: var(--bg);
+  border-color: var(--gold);
+}
+
+.mv-card.gold .mv-label {
+  color: var(--bg);
+  opacity: 0.7;
+}
+
+.mv-card.gold .mv-label::before {
+  background: var(--bg);
+}
+
+.mv-bg-word {
+  position: absolute;
+  bottom: -20px;
+  right: -10px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 9rem;
+  color: var(--gold);
+  opacity: 0.08;
+  line-height: 1;
+  pointer-events: none;
+  font-weight: 500;
+}
+
+.mv-card.gold .mv-bg-word {
+  color: var(--bg);
+  opacity: 0.15;
+}
+
+.mv-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mv-label::before {
+  content: '';
+  width: 30px;
+  height: 2px;
+  background: var(--gold);
+}
+
+.mv-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 22px;
+  position: relative;
+  z-index: 1;
+  font-weight: 600;
+}
+
+.mv-vision {
+  color: var(--ink-2);
+}
+
+.mv-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.mv-card.gold .mv-title em {
+  color: var(--bg);
+  opacity: 0.85;
+}
+
+.mv-text {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--ink-soft-text);
+  position: relative;
+  z-index: 1;
+}
+
+.mv-card.gold .mv-text {
+  color: var(--bg);
+  opacity: 0.85;
+}
+
+@media (max-width: 960px) {
+  .mv-shell {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 500px) {
+  .mv-card {
+    padding: 1rem;
+  }
+
+  .mv-title {
+    font-size: 1.5rem;
+  }
+}

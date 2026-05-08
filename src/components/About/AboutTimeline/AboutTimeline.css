@@ -1,0 +1,88 @@
+.timeline-section {
+  padding: 100px 0;
+}
+
+.timeline {
+  margin-top: 60px;
+  position: relative;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 24px;
+  top: 24px;
+  bottom: 24px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--gold), var(--border));
+}
+
+.tl-item {
+  display: grid;
+  grid-template-columns: 50px 130px 1fr;
+  gap: 28px;
+  align-items: start;
+  padding: 20px 0;
+  position: relative;
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: all 0.8s var(--ease);
+}
+
+.tl-item.in {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.tl-dot {
+  width: 50px;
+  height: 50px;
+  background: var(--bg);
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  z-index: 1;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: all 0.3s var(--ease);
+}
+
+.tl-item.active .tl-dot {
+  background: var(--gold);
+  color: var(--bg);
+  box-shadow: 0 0 0 6px rgba(212, 175, 55, 0.15);
+}
+
+.tl-year {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 2rem;
+  color: var(--gold);
+  line-height: 1;
+  font-weight: 500;
+  padding-top: 10px;
+}
+
+.tl-content { padding-top: 10px; }
+
+.tl-title {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.tl-desc {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+
+@media (max-width: 960px) {
+  .tl-item { grid-template-columns: 42px 90px 1fr; gap: 20px; }
+  .tl-dot { width: 42px; height: 42px; }
+  .tl-year { font-size: 1.5rem; }
+}

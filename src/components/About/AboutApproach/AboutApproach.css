@@ -1,0 +1,116 @@
+.about-approach {
+  padding: 100px 0;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+
+.about-approach-shell {
+  position: relative;
+}
+
+.about-approach-sub {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  margin-top: 18px;
+  max-width: 580px;
+}
+
+.about-approach-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 60px;
+  position: relative;
+}
+
+.about-approach-grid::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.3;
+  z-index: 0;
+}
+
+.about-approach-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 40px 32px;
+  position: relative;
+  z-index: 1;
+  transition: all 0.4s var(--ease);
+  overflow: hidden;
+}
+
+.about-approach-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-gold);
+  border-color: var(--border-strong);
+}
+
+.about-approach-num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 4rem;
+  color: var(--gold);
+  opacity: 0.12;
+  line-height: 1;
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+.about-approach-icon {
+  width: 56px;
+  height: 56px;
+  background: var(--gold-muted);
+  color: var(--gold);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  margin-bottom: 26px;
+  transition: all 0.4s var(--ease);
+}
+
+.about-approach-card:hover .about-approach-icon {
+  background: var(--gold);
+  color: var(--bg);
+  transform: rotate(-8deg);
+}
+
+.about-approach-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1.2;
+  color: var(--ink);
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+
+.about-approach-title em {
+  font-style: italic;
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.about-approach-desc {
+  font-size: 0.94rem;
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+
+@media (max-width: 960px) {
+  .about-approach { padding: 70px 0; }
+  .about-approach-grid { grid-template-columns: 1fr; gap: 16px; }
+  .about-approach-grid::before { display: none; }
+}

@@ -1,0 +1,126 @@
+.svc-faq {
+  padding: 100px 0;
+  background: var(--bg);
+}
+
+.svc-faq-shell {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.svc-faq .section-head {
+  margin-bottom: 50px;
+  text-align: center;
+  max-width: none;
+}
+
+.svc-faq .section-head .pill {
+  margin: 0 auto;
+}
+
+.svc-faq .section-lead {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.svc-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.svc-faq-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: all 0.3s var(--ease);
+}
+
+.svc-faq-item.open {
+  border-color: var(--border-strong);
+}
+
+.svc-faq-q {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 22px 28px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink-header);
+  transition: color 0.3s var(--ease);
+}
+
+.svc-faq-q:hover {
+  color: var(--gold);
+}
+
+.svc-faq-item.open .svc-faq-q {
+  color: var(--gold);
+}
+
+.svc-faq-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--gold-muted);
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.95rem;
+  transition: all 0.3s var(--ease);
+}
+
+.svc-faq-item.open .svc-faq-icon {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+.svc-faq-a-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s var(--ease);
+}
+
+.svc-faq-item.open .svc-faq-a-wrap {
+  grid-template-rows: 1fr;
+}
+
+.svc-faq-a {
+  overflow: hidden;
+  font-size: 0.95rem;
+  color: var(--ink-soft-text);
+  line-height: 1.75;
+  padding: 0 28px;
+  margin: 0;
+}
+
+.svc-faq-item.open .svc-faq-a {
+  padding: 0 28px 24px;
+}
+
+@media (max-width: 640px) {
+  .svc-faq { padding: 70px 0; }
+  .svc-faq-q {
+    padding: 18px 22px;
+    font-size: 1rem;
+  }
+  .svc-faq-a {
+    padding: 0 22px;
+    font-size: 0.9rem;
+  }
+  .svc-faq-item.open .svc-faq-a {
+    padding: 0 22px 20px;
+  }
+}

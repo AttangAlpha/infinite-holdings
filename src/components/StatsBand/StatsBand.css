@@ -1,0 +1,43 @@
+.stats-band {
+  padding: 80px 0;
+}
+
+.stats-band-inner {
+  padding: 0 1rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+}
+
+.stat-cell {
+  padding-left: 24px;
+  border-left: 2px solid var(--gold);
+}
+
+.stat-num {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 2rem);
+  line-height: 1;
+  color: var(--ink);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.stat-num em {
+  color: var(--gold);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.stat-label {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 960px) {
+  .stats-band-inner {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

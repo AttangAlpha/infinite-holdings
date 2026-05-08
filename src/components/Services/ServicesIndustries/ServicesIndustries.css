@@ -1,0 +1,86 @@
+.svc-industries {
+  padding: 100px 0;
+  background: var(--bg-2);
+  border-top: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.svc-industries::before {
+  content: '';
+  position: absolute;
+  top: -100px;
+  right: -100px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, var(--gold-soft) 0%, transparent 60%);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.svc-industries-shell {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 80px;
+  align-items: center;
+  position: relative;
+}
+
+.svc-industries-text .section-title {
+  margin-top: 18px;
+}
+
+.svc-industries-quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.5rem;
+  line-height: 1.4;
+  color: var(--gold);
+  margin-top: 30px;
+  padding-left: 22px;
+  border-left: 3px solid var(--gold);
+  font-weight: 500;
+}
+
+.svc-industries-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 20px;
+}
+
+.svc-industry-tag {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.92rem;
+  color: var(--ink-header);
+  transition: all 0.3s var(--ease);
+}
+
+.svc-industry-tag:hover {
+  border-color: var(--gold);
+  transform: translateX(4px);
+}
+
+.svc-industry-icon {
+  color: var(--gold);
+  flex-shrink: 0;
+  font-size: 1.05rem;
+}
+
+@media (max-width: 960px) {
+  .svc-industries { padding: 70px 0; }
+  .svc-industries-shell {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+}
+
+@media (max-width: 640px) {
+  .svc-industries-list { grid-template-columns: 1fr; }
+  .svc-industries-quote { font-size: 1.2rem; }
+}

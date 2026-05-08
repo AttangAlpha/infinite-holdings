@@ -1,0 +1,121 @@
+.svc-process {
+  padding: 100px 0;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+
+.svc-process .section-head {
+  margin-bottom: 60px;
+  max-width: 720px;
+}
+
+.svc-process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  position: relative;
+}
+
+.svc-process-grid::before {
+  content: '';
+  position: absolute;
+  top: 60px;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.3;
+  z-index: 0;
+}
+
+.svc-process-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 36px 28px;
+  position: relative;
+  z-index: 1;
+  transition: all 0.4s var(--ease);
+  overflow: hidden;
+}
+
+.svc-process-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-gold);
+  border-color: var(--border-strong);
+}
+
+.svc-process-num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 3rem;
+  color: var(--gold);
+  opacity: 0.15;
+  line-height: 1;
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+.svc-process-icon {
+  width: 52px;
+  height: 52px;
+  background: var(--gold-muted);
+  color: var(--gold);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  margin-bottom: 22px;
+  transition: all 0.4s var(--ease);
+}
+
+.svc-process-card:hover .svc-process-icon {
+  background: var(--gold);
+  color: var(--bg);
+  transform: rotate(-8deg);
+}
+
+.svc-process-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  line-height: 1.2;
+  color: var(--ink-header);
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.svc-process-desc {
+  font-size: 0.9rem;
+  color: var(--ink-soft-text);
+  line-height: 1.65;
+}
+
+.svc-process-arrow {
+  position: absolute;
+  top: 48px;
+  right: -22px;
+  font-size: 1.4rem;
+  color: var(--gold);
+  opacity: 0.6;
+  z-index: 2;
+  pointer-events: none;
+}
+
+@media (max-width: 960px) {
+  .svc-process { padding: 70px 0; }
+  .svc-process-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .svc-process-grid::before { display: none; }
+  .svc-process-arrow { display: none; }
+}
+
+@media (max-width: 500px) {
+  .svc-process-grid { grid-template-columns: 1fr; }
+}
