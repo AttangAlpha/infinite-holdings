@@ -1,6 +1,6 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { FiArrowUpRight, FiArrowLeft, FiCheckCircle } from "react-icons/fi";
+import { FiArrowUpRight, FiArrowLeft, FiCheckCircle, FiX } from "react-icons/fi";
 import { useScrollReveal } from "../../hooks/useScrollReveal";
 import HelloCTA from "../../components/HelloCTA/HelloCTA";
 import { services } from "../../constants/services";
@@ -10,15 +10,39 @@ export default function ServiceDetail({ navigate }) {
     const { slug } = useParams();
     const svc = services.find((s) => s.slug === slug);
     const r1 = useScrollReveal();
+    const [activeIndex, setActiveIndex] = useState(null);
 
     useEffect(() => {
         if (!svc) navigate("/services");
     }, [svc, navigate]);
 
+    // Reset any open product overlay whenever the service page itself changes.
+    useEffect(() => {
+        setActiveIndex(null);
+    }, [slug]);
+
+    // Close on Escape, and lock background scroll while the overlay is open.
+    useEffect(() => {
+        if (activeIndex === null) return;
+
+        const onKeyDown = (e) => {
+            if (e.key === "Escape") setActiveIndex(null);
+        };
+        document.addEventListener("keydown", onKeyDown);
+        const prevOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+
+        return () => {
+            document.removeEventListener("keydown", onKeyDown);
+            document.body.style.overflow = prevOverflow;
+        };
+    }, [activeIndex]);
+
     if (!svc) return null;
 
     const Icon = svc.Icon;
     const related = services.filter((s) => s.id !== svc.id);
+    const activeProduct = activeIndex !== null ? svc.products[activeIndex] : null;
 
     return (
         <div className="page service-detail-page">
@@ -92,20 +116,49 @@ export default function ServiceDetail({ navigate }) {
                         <div className="pill" style={{ display: "inline-flex" }}>
                             <span className="pill-dot" /> Featured Products
                         </div>
-                        <h2 className="section-title">Top picks in <em>{svc.chip}</em></h2>
+                        <h2 className="section-title">Top picks in <span>{svc.chip}</span></h2>
                     </div>
                     <div className="prod-grid">
-                        {svc.products.map((p) => (
-                            <div key={p.name} className="prod-mini">
-                                <button className="prod-mini-arrow"><FiArrowUpRight size={14} /></button>
-                                <span className="prod-mini-tag">{p.tag}</span>
-                                <div className="prod-mini-name">{p.name}</div>
-                                <p className="prod-mini-desc">{p.desc}</p>
-                            </div>
+                        {svc.products.map((p, i) => (
+                            <button
+                                key={p.name}
+                                type="button"
+                                className="prod-mini"
+                                onClick={() => setActiveIndex(i)}
+                                aria-label={`View details for ${p.name}`}
+                            >
+                                <img className="prod-mini-img" src={p.image} alt={p.name} loading="lazy" />
+                                <span className="prod-mini-tag prod-mini-tag-float">{p.tag}</span>
+                            </button>
                         ))}
                     </div>
                 </div>
             </section>
+
+            {activeProduct && (
+                <div className="prod-modal-backdrop" onClick={() => setActiveIndex(null)}>
+                    <div className="prod-modal" onClick={(e) => e.stopPropagation()}>
+                        <button className="prod-modal-close" onClick={() => setActiveIndex(null)} aria-label="Close">
+                            <FiX />
+                        </button>
+
+                        <img className="prod-modal-img" src={activeProduct.image} alt={activeProduct.name} />
+
+                        <div className="prod-modal-overlay">
+                            <span className="prod-mini-tag">{activeProduct.tag}</span>
+                            <h3 className="prod-modal-name">{activeProduct.name}</h3>
+                            <p className="prod-modal-desc">{activeProduct.desc}</p>
+                            <button
+                                type="button"
+                                className="prod-modal-cta"
+                                onClick={() => navigate("/contact")}
+                            >
+                                Get a Quote <FiArrowUpRight size={14} />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
 
             {/* RELATED SERVICES */}
             <section className="sd-related">
@@ -114,7 +167,7 @@ export default function ServiceDetail({ navigate }) {
                         <div className="pill" style={{ display: "inline-flex" }}>
                             <span className="pill-dot" /> More Services
                         </div>
-                        <h2 className="section-title">Explore other <em>solutions</em></h2>
+                        <h2 className="section-title">Explore other <span>solutions</span></h2>
                     </div>
                     <div className="sd-related-grid">
                         {related.map((s) => {

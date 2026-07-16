@@ -4,14 +4,14 @@ import { IMG } from "../../constants/images";
 import "./IndustriesSection.css";
 
 const industries = [
-  { icon: <FaLandmark />, name: "Banking", desc: "Enterprise-grade surveillance for financial institutions.", img: "/images/indBanking.jpg" },
-  { icon: <FaHospital />, name: "Healthcare", desc: "24/7 monitoring protecting patients and staff.", img: IMG.indHealth },
-  { icon: <FaIndustry />, name: "Industrial", desc: "Mission-critical security for factories and plants.", img: IMG.indIndustrial },
-  { icon: <FaPlane />, name: "Aviation", desc: "Certified systems for airports and terminals.", img: "/images/indAviation.jpg" },
-  { icon: <FaSchool />, name: "Education", desc: "Safe campuses with smart access control.", img: "/images/indEducation.jpg" },
-  { icon: <FaHotel />, name: "Hospitality", desc: "Premium guest experience with robust security.", img: "/images/indHospitality.jpg" },
-  { icon: <FaOilCan />, name: "Oil & Gas", desc: "ATEX-certified gear for hazardous sites.", img: "/images/indOil.jpg" },
-  { icon: <FaUniversity />, name: "Government", desc: "High-security installations for agencies.", img: "/images/indGovt.jpg" },
+  { icon: <FaLandmark />, name: "Banking", desc: "Enterprise-grade surveillance for financial institutions.", img: "/images/indBanking.webp" },
+  { icon: <FaHospital />, name: "Healthcare", desc: "24/7 monitoring protecting patients and staff.", img: "/images/indHealth.webp" },
+  { icon: <FaIndustry />, name: "Industrial", desc: "Mission-critical security for factories and plants.", img: "/images/indIndustrial.webp" },
+  { icon: <FaPlane />, name: "Aviation", desc: "Certified systems for airports and terminals.", img: "/images/indAviation.webp" },
+  { icon: <FaSchool />, name: "Education", desc: "Safe campuses with smart access control.", img: "/images/indEducation.webp" },
+  { icon: <FaHotel />, name: "Hospitality", desc: "Premium guest experience with robust security.", img: "/images/indHospitality.webp" },
+  { icon: <FaOilCan />, name: "Oil & Gas", desc: "ATEX-certified gear for hazardous sites.", img: "/images/indOil.webp" },
+  { icon: <FaUniversity />, name: "Government", desc: "High-security installations for agencies.", img: "/images/indGovt.webp" },
 ];
 
 export default function IndustriesSection() {

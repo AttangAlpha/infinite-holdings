@@ -21,7 +21,7 @@ export default function AboutHero() {
           </h1>
 
           <p className="about-hero-desc">
-            We are Infinite Holdings — a Nigerian company with three decades of proven expertise in delivering world-class security, safety and energy solutions across the continent.
+            We are Infinite Holdings — a Nigerian company with three decades of proven expertise in delivering world-class security, safety and energy solutions.
           </p>
         </div>
 

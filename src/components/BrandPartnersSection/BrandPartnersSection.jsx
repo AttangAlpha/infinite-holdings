@@ -1,23 +1,15 @@
 import { useScrollReveal } from "../../hooks/useScrollReveal";
+import { BRAND_PARTNERS } from "../../constants/brandPartners";
 import "./BrandPartnersSection.css";
 
-const brands = [
-  { name: "Hikvision", category: "CCTV" },
-  { name: "Motorola", category: "Two-Way Radio" },
-  { name: "Apollo", category: "Access Control" },
-  { name: "Paxton", category: "Access Control" },
-  { name: "ZKTeco", category: "Biometrics" },
-  { name: "Gent", category: "Fire Alarms" },
-  { name: "Delta", category: "UPS & Power" },
-  { name: "Victron", category: "Inverters" },
-  { name: "Amaron", category: "Batteries" },
-  { name: "Icom", category: "Radio" },
-  { name: "Kenwood", category: "Radio" },
-  { name: "InfiniTrack", category: "GPS Tracking" },
-];
-
-export default function BrandPartnersSection() {
+export default function BrandPartnersSection({ navigate }) {
   const r = useScrollReveal();
+
+  const goToBrand = (slug) => {
+    navigate(`brands/${slug}`);
+    window.scrollTo(0, 0);
+  };
+
   return (
     <section className="home-brands">
       <div className="container">
@@ -32,11 +24,26 @@ export default function BrandPartnersSection() {
         </div>
 
         <div className="home-brand-grid">
-          {brands.map((b) => (
-            <div key={b.name} className="home-brand-card">
-              <div className="home-brand-name">{b.name}</div>
-              <div className="home-brand-cat">{b.category}</div>
-            </div>
+          {BRAND_PARTNERS.map((b) => (
+            <button
+              key={b.slug}
+              type="button"
+              className="home-brand-card"
+              onClick={() => goToBrand(b.slug)}
+              aria-label={`View ${b.name} products`}
+            >
+              <img
+                className="home-brand-logo"
+                src={b.logo}
+                alt={`${b.name} logo`}
+                loading="lazy"
+                onError={(e) => { e.currentTarget.style.display = "none"; }}
+              />
+              <div className="home-brand-overlay">
+                <div className="home-brand-name">{b.name}</div>
+                <div className="home-brand-cat">{b.category}</div>
+              </div>
+            </button>
           ))}
         </div>
       </div>

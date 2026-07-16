@@ -34,7 +34,7 @@ export default function Satisfaction() {
         <div className="sat-grid">
           <div className={r1.className} ref={r1.ref}>
             <div className="sat-visual">
-              <img src="/images/satisfied.jpg" alt="Infinite Holdings field engineer" />
+              <img src="/images/satisfied.webp" alt="Infinite Holdings field engineer" />
 
               <div className="sat-exp-badge">
                 <div className="sat-exp-badge-num">35+</div>

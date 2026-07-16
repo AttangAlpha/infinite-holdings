@@ -18,37 +18,64 @@
 }
 
 .home-brand-card {
-  background: var(--surface);
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #fff;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 24px 18px;
-  text-align: center;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
   transition: all 0.3s var(--ease);
+  font: inherit;
 }
 
 .home-brand-card:hover {
   border-color: var(--gold);
-  background: var(--bg-3);
   transform: translateY(-3px);
+  box-shadow: var(--shadow-gold);
+}
+
+.home-brand-logo {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.home-brand-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 20px 12px 10px;
+  background: linear-gradient(180deg, transparent 0%, rgba(10, 10, 10, 0.78) 55%, rgba(10, 10, 10, 0.94) 100%);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: all 0.3s var(--ease);
+}
+
+.home-brand-card:hover .home-brand-overlay {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .home-brand-name {
   font-family: var(--font-display);
-  font-size: 1.05rem;
-  color: var(--ink-header);
+  font-size: 1rem;
+  color: #fff;
   font-weight: 600;
-  margin-bottom: 6px;
-  transition: color 0.3s var(--ease);
-}
-
-.home-brand-card:hover .home-brand-name {
-  color: var(--gold);
+  margin-bottom: 3px;
 }
 
 .home-brand-cat {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
-  color: var(--ink-faded);
+  font-size: 0.6rem;
+  color: var(--gold);
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -59,6 +86,12 @@
   }
   .home-brand-grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+  /* overlay stays visible on touch devices, no hover to rely on */
+  .home-brand-overlay {
+    opacity: 1;
+    transform: translateY(0);
+    padding: 14px 10px 8px;
   }
 }
 

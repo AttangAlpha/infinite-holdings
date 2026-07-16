@@ -16,8 +16,8 @@ export default function Home({ navigate }) {
       <Satisfaction />
       <CapabilitiesSection />
       <IndustriesSection />
-      <BrandPartnersSection />
-      <TestimonialsSection />
+      <BrandPartnersSection navigate={navigate} />
+      {/* <TestimonialsSection /> */}
       <HelloCTA navigate={navigate} />
     </div>
   );

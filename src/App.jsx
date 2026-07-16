@@ -6,7 +6,6 @@ import {
   useNavigate,
   useLocation,
 } from "react-router-dom";
-import { ThemeProvider } from "./context/ThemeContext";
 import Navbar from "./components/Navbar/Navbar";
 import Footer from "./components/Footer/Footer";
 import Home from "./pages/Home/Home";
@@ -15,6 +14,7 @@ import ServiceDetail from "./pages/ServiceDetail/ServiceDetail";
 import About from "./pages/About/About";
 import Blog from "./pages/Blog/Blog";
 import Contact from "./pages/Contact/Contact";
+import BrandDetail from "./pages/BrandDetail/BrandDetail";
 import "./styles/global.css";
 
 function AppShell() {
@@ -50,6 +50,7 @@ function AppShell() {
         <Route path="/about" element={<About navigate={navigate} />} />
         <Route path="/blog" element={<Blog navigate={navigate} />} />
         <Route path="/contact" element={<Contact navigate={navigate} />} />
+        <Route path="/brands/:slug" element={<BrandDetail navigate={navigate} />} />
         <Route path="*" element={<Home navigate={navigate} />} />
       </Routes>
       <Footer navigate={navigate} />
@@ -59,10 +60,8 @@ function AppShell() {
 
 export default function App() {
   return (
-    <ThemeProvider>
-      <BrowserRouter>
-        <AppShell />
-      </BrowserRouter>
-    </ThemeProvider>
+    <BrowserRouter>
+      <AppShell />
+    </BrowserRouter>
   );
 }

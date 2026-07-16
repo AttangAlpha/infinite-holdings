@@ -1,6 +1,3 @@
-// Real Unsplash photos served via their CDN — security/safety themed
-// Using the direct photo URLs for stability and quality control
-
 export const IMG = {
   // Hero collage
   heroCCTV: "https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=800&q=80&auto=format&fit=crop",
@@ -26,22 +23,25 @@ export const IMG = {
   aboutHandshake: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=1000&q=80&auto=format&fit=crop",
 
   // Services page heroes
-  svcCCTV: "/images/servicesCCTV.jpg",
-  svcFire: "/images/servicesFire.jpg",
-  svcAccess: "/images/servicesAccess.jpg",
-  svcRadio: "/images/servicesRadio.jpg",
-  svcTracking: "https://images.unsplash.com/photo-1570125909232-eb263c188f7e?w=1200&q=80&auto=format&fit=crop",
-  svcPower: "https://images.unsplash.com/photo-1509391366360-2e959784a276?w=1200&q=80&auto=format&fit=crop",
+  svcCCTV: "/images/servicesCCTV.webp",
+  svcFire: "/images/servicesFire.webp",
+  svcAccess: "/images/servicesAccess.webp",
+  svcRadio: "/images/servicesRadio.webp",
+  svcTracking: "/images/servicesTracking.webp",
+  svcPower: "/images/servicesPower.webp",
+  svcIntruder: "/images/servicesIntruder.webp",
+  svcElectricFence: "/images/servicesElectricFence.jpg",
+  svcHomeAuto: "/images/servicesHomeAutomation.jpeg",
 
   // Industries
-  indBanking: "https://images.unsplash.com/photo-1501167786227-4cba60f6d58f?w=600&q=80&auto=format&fit=crop",
-  indHealth: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=600&q=80&auto=format&fit=crop",
-  indIndustrial: "https://images.unsplash.com/photo-1565793298595-6a879b1d9492?w=600&q=80&auto=format&fit=crop",
-  indAviation: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=600&q=80&auto=format&fit=crop",
-  indEducation: "https://images.unsplash.com/photo-1562774053-701939374585?w=600&q=80&auto=format&fit=crop",
-  indHospitality: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&q=80&auto=format&fit=crop",
-  indOil: "https://images.unsplash.com/photo-1582486225644-4b5a05bb9b3e?w=600&q=80&auto=format&fit=crop",
-  indGovt: "https://images.unsplash.com/photo-1541872703-74c5e44368f9?w=600&q=80&auto=format&fit=crop",
+  indBanking: "/images/indBanking.webp",
+  indHealth: "/images/indHealth.webp",
+  indIndustrial: "/images/indIndustrial.webp",
+  indAviation: "/images/indAviation.webp",
+  indEducation: "/images/indEducation.webp",
+  indHospitality: "/images/indHospitality.webp",
+  indOil: "/images/indOil.webp",
+  indGovt: "/images/indGovt.webp",
 
   // Blog
   blogCCTVFuture: "https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=1200&q=80&auto=format&fit=crop",
@@ -67,3 +67,130 @@ export const IMG = {
 };
 
 export const LOGO = "/images/logo.png";
+
+export const CLIENT_LOGOS = [
+  { name: "Nestlé Nigeria Plc", logo: "/images/clients/nestle.png" },
+  { name: "Petrobras Nigeria Ltd", logo: "/images/clients/petrobras.png" },
+  { name: "Atlas Engineering Ltd", logo: "/images/clients/atlas.jfif" },
+  { name: "National Maritime Authority, Lagos", logo: "/images/clients/national-maritime-authority-lagos.png" },
+  { name: "Oando Plc", logo: "/images/clients/oando.png" },
+  { name: "Tower Aluminium Rolling Mills", logo: "/images/clients/tower-aluminium.jfif" },
+  { name: "Aviat Networks", logo: "/images/clients/aviat-networks.png" },
+  { name: "State Secretariat, Uyo", logo: "/images/clients/uyo.jfif" },
+  { name: "The Ambassadors, Ikoyi", logo: "/images/clients/ambassadors.png" },
+  { name: "University of Lagos", logo: "/images/clients/university-of-lagos.png" },
+  { name: "Federal Ministry of Education, Abuja", logo: "/images/clients/federal-ministry-of-education.png" },
+  { name: "Tantalizers Plc, Festac Town, Lagos", logo: "/images/clients/tantalizers.png" },
+  { name: "Yinka Folawiyo Group, Apapa", logo: "/images/clients/yf-group.png" },
+  { name: "U.A.C. Foods Plc", logo: "/images/clients/uac.png" },
+  { name: "Federal Ministry of Environment, Abuja", logo: "/images/clients/federal-ministry-of-environment.jfif" },
+  { name: "National Maritime Academy, Oron", logo: "/images/clients/national-maritime-academy.png" },
+  { name: "West Africa Portland Cement", logo: "/images/clients/lafarge.png" },
+  { name: "Banque Internationale du Bénin, Cotonou", logo: "/images/clients/banque-internationale-du-benin.jfif" },
+  { name: "Fidelity Bank Plc", logo: "/images/clients/fidelity-bank.png" },
+  { name: "Alausa, Ikeja", logo: "/images/clients/alausa.jfif" },
+  { name: "Emzor Pharmaceutical Industries", logo: "/images/clients/emzor.jpg" },
+  { name: "Murtala Muhammed International Airport, Lagos", logo: "/images/clients/MMA.png" },
+  { name: "Nigerian Airport Authority", logo: "/images/clients/Faan.png" },
+  { name: "De Nigelec, Niamey, Niger Republic", logo: "/images/clients/nigelec.webp" },
+  { name: "Power Holding Company of Nigeria", logo: "/images/clients/phcn.jfif" },
+  { name: "Nigeria Police Force", logo: "/images/clients/npf.jfif" },
+  { name: "NNPC, Lagos", logo: "/images/clients/nnpc.webp" },
+  { name: "Adebowale Ltd, GRA Ikeja", logo: "/images/clients/adebowale.jfif" },
+  { name: "Eleganza Industries Ltd, Oregun", logo: "/images/clients/eleganza.jfif" },
+  { name: "SmithKline Beecham, Ilupeju", logo: "/images/clients/smithkline-beecham.png" },
+  { name: "NAMA, Ikeja, Lagos", logo: "/images/clients/nama.jfif" },
+  { name: "Hygeia HMO, Rumuola Rd, Port Harcourt", logo: "/images/clients/hygeia.png" },
+  { name: "Rockview Hotel, Abuja", logo: "/images/clients/rockview.png" },
+  { name: "Carnaudmetalbox Plc", logo: "/images/clients/carnaud.jfif" },
+  { name: "Protea Hotel", logo: "/images/clients/protea.png" },
+  { name: "PricewaterhouseCoopers Ltd", logo: "/images/clients/pwc.png" },
+  { name: "Research International Market Trends", logo: "/images/clients/market-trends.png" },
+  { name: "Gaslink Nigeria Limited", logo: "/images/clients/gaslink.jpg" },
+  { name: "Beloxxi Industries Ltd", logo: "/images/clients/beloxxi.jfif" },
+  { name: "Nigeria Ports Authority", logo: "/images/clients/npa.png" },
+  { name: "Amoku Power Plant, Rivers State", logo: "/images/clients/amoku.png" },
+  { name: "Imo State Government", logo: "/images/clients/Imo.jpg" },
+  { name: "Seven-Up Bottling Company, Ijora", logo: "/images/clients/sbc.png" },
+  { name: "Inneh Mic Holdings Ltd", logo: "/images/clients/inneh.jfif" },
+  { name: "Winners Chapel", logo: "/images/clients/winners.jfif" },
+  { name: "NTEL", logo: "/images/clients/ntel.png" },
+  { name: "ITB Engineering Ltd", logo: "/images/clients/itb.jpg" },
+];
+
+export const BRAND_LOGOS = [
+  { slug: "hikvision", name: "Hikvision", logo: "/images/brands/hikvision.png" },
+  { slug: "motorola", name: "Motorola", logo: "/images/brands/motorola.jpg" },
+  { slug: "apollo", name: "Apollo", logo: "/images/brands/apollo.png" },
+  { slug: "paxton", name: "Paxton", logo: "/images/brands/paxton.png" },
+  { slug: "zkteco", name: "ZKTeco", logo: "/images/brands/zkteco.png" },
+  { slug: "gent", name: "Gent", logo: "/images/brands/honeywell-gent.webp" },
+  { slug: "ajax", name: "Ajax", logo: "/images/brands/ajax.jfif" },
+  { slug: "srne", name: "SRNE", logo: "/images/brands/srne.png" },
+  { slug: "icom", name: "Icom", logo: "/images/brands/icom.svg" },
+  { slug: "panasonic", name: "Panasonic", logo: "/images/brands/panasonic.jpg" },
+  { slug: "kenwood", name: "Kenwood", logo: "/images/brands/kenwood.png" },
+  { slug: "tuya", name: "Tuya", logo: "/images/brands/tuya.png" },
+  { slug: "texecom", name: "Texecom", logo: "/images/brands/texecom.webp" },
+];
+
+export const PRODUCT_IMAGES = {
+  // CCTV Surveillance
+  "Hikvision DS-2CD2125FWD": "/images/products/hikvision-ds-2cd21x5fwd-i(s).png",
+  "Hikvision DS-2AE5223TI-A": "/images/products/hikvision-ds-2ae5223ti-a.png",
+  "Hikvision DS-9632NI-I16": "/images/products/hikvision-ds-9632ni-i16.png",
+  "Hikvision DS-7232HGHI-K2": "/images/products/hikvision-ds-7232hghi-k2.png",
+  "Hikvision DS-2CD6365G1-IVS": "/images/products/hikvision-ds-2cd6365g1-ivs.png",
+  "Hikvision DS-2CD2023G0-I": "/images/products/hikvision-ds-2cd2023g0-i.png",
+
+  // Fire Alarm & Suppression
+  "Vigilon Plus 2/4/6 Loop": "/images/products/vigilon-plus-2-4-6-loop.jfif",
+  "FM-200 System": "/images/products/fm-200-system.jpg",
+  "NAFFCO Fire Blanket 1.2m": "/images/products/naffco-fire-blanket-1-2m.png",
+  "CO2 Fire Extinguisher": "/images/products/co2-fire-extinguisher.jpg",
+  "C-Tech Fire Panel": "/images/products/c-tech-fire-panel.webp",
+
+  // Access Control
+  "ZKTeco iFace302": "/images/products/zkteco-iface302.jfif",
+  "Apollo AAN-100": "/images/products/apollo-aan-100.jpg",
+  "ZKAccess InBio 460": "/images/products/zkaccess-inbio-460.png",
+  "ZKTeco MA300": "/images/products/zkteco-ma300.png",
+  "Paxton Net2": "/images/products/paxton-net2.jfif",
+
+  // Two-Way Radio
+  "Motorola DP4000e Series": "/images/products/motorola-dp4000e-series.png",
+  "Motorola DP4401Ex": "/images/products/motorola-dp4401ex.jpg",
+  "Motorola SLR8000": "/images/products/motorola-slr8000.webp",
+  "Icom F3201DEX": "/images/products/icom-f3201dex.jfif",
+  "Motorola DM4000e": "/images/products/motorola-dm4000e.jpg",
+
+  // GPS Tracking
+  "SinoTrack ST-905L": "/images/products/ST-905L.webp",
+  "SinoTrack ST-906L": "/images/products/ST-906L.webp",
+
+  // Solar, UPS & Power
+  "Victron Quattro 10KVA": "/images/products/victron-quattro-10kva.png",
+  "Delta DLT 300 Hi": "/images/products/delta-dlt-300-hi.jpeg",
+  "HESP 14-18kW": "/images/products/HESP 14-18kW.png",
+  "Delta 6KVA UPS": "/images/products/Delta-6KVA-UPS.jfif",
+
+  // Burglar & Intruder Detection
+  "Hikvision AX PRO Panel": "/images/products/hikvision-ax-pro-panel.webp",
+  "Ajax MotionProtect": "/images/products/ajax-motionprotect.png",
+  "Tuya Door & Window Sensor": "/images/products/tuya-door-and-window-sensor.jfif",
+  "Texecom Premier Elite Panel": "/images/products/texecom-premier-elite-panel.jpg",
+  "Outdoor Siren & Strobe": "/images/products/outdoor-siren-and-strobe.jpg",
+  "Outdoor Siren": "/images/products/outdoor-siren.jfif",
+
+  // Electric Fence & Perimeter Protection
+  "Electric Fence Energizer": "/images/products/electric-fence-energizer.jfif",
+  "Long-Range PIR Detector": "/images/products/long-range-pir-detector.jpg",
+  "Photoelectric Beam Detector": "/images/products/photoelectric-beam-detector.jpg",
+  "Fence Alarm Monitoring Panel": "/images/products/fence-alarm-monitoring-panel.webp",
+
+  // Home Automation
+  "Tuya Smart Door Lock": "/images/products/tuya-smart-door-lock.jpg",
+  "Tuya Zigbee Gateway": "/images/products/tuya-zigbee-gateway.jfif",
+  "Ajax MotionProtect": "/images/products/ajax-motionprotect.png",
+  "Ajax DoorProtect": "/images/products/ajax-doorprotect.webp",
+};

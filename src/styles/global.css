@@ -3,7 +3,6 @@
 
 
 :root {
-  /* DARK THEME (default) — Infinite logo: black, rich gold, ivory */
   --bg: #0A0A0A;
   --bg-2: #111111;
   --bg-3: #161616;
@@ -60,49 +59,6 @@
   --radius: 14px;
   --radius-lg: 22px;
   --radius-xl: 28px;
-}
-
-/* ============ LIGHT THEME OVERRIDES ============ */
-[data-theme="light"] {
-  --bg: #FAFAF7;
-  --bg-2: #F2F1EC;
-  --bg-3: #EAE8E1;
-  --surface: #FFFFFF;
-  --surface-2: #F6F5F0;
-  --surface-2-scroll: #222222;
-  --brand-strip: #0a0a0a;
-
-  --ink: #FAFAF6;
-  --ink-header: #14130E;
-  --ink-2: #2A2925;
-  --ink-soft: #eeece4;
-  --ink-soft-text: #333230;
-  --ink-faded: #8C8A82;
-
-  --border: rgba(184, 134, 11, 0.18);
-  --border-strong: rgba(184, 134, 11, 0.38);
-  --border-soft: rgba(20, 19, 14, 0.08);
-
-  /* Slightly deeper gold reads better on light backgrounds */
-  --gold: #B8860B;
-  --gold-bright: #D4AF37;
-  --gold-deep: #8B6508;
-  --gold-muted: rgba(184, 134, 11, 0.10);
-  --gold-soft: rgba(184, 134, 11, 0.18);
-
-  --alert: #C42B3A;
-  --alert-soft: rgba(196, 43, 58, 0.10);
-
-  --nav-glass: rgba(255, 255, 255, 0.9);
-  --nav-glass-scrolled: rgba(255, 255, 255, 0.92);
-  --hover-tint: rgba(20, 19, 14, 0.04);
-  --btn-arrow-bg: #FFFFFF;
-
-  --shadow-sm: 0 2px 8px rgba(20, 19, 14, 0.06);
-  --shadow: 0 8px 30px rgba(20, 19, 14, 0.08);
-  --shadow-lg: 0 20px 60px rgba(20, 19, 14, 0.12);
-  --shadow-gold: 0 10px 40px rgba(184, 134, 11, 0.20);
-  --shadow-gold-lg: 0 20px 60px rgba(184, 134, 11, 0.28);
 }
 
 *,

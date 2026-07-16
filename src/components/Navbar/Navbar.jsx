@@ -3,14 +3,12 @@ import { useLocation } from "react-router-dom";
 import { HiMenuAlt4, HiX } from "react-icons/hi";
 import { FiArrowUpRight, FiSun, FiMoon } from "react-icons/fi";
 import { LOGO } from "../../constants/images";
-import { useTheme } from "../../context/ThemeContext";
 import "./Navbar.css";
 
 export default function Navbar({ navigate }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const location = useLocation();
-  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 30);
@@ -38,22 +36,6 @@ export default function Navbar({ navigate }) {
     );
   };
 
-  // Reusable theme toggle (used in both desktop nav and mobile overlay)
-  const ThemeToggle = ({ className = "" }) => (
-    <button
-      className={`theme-toggle ${className}`}
-      onClick={toggleTheme}
-      aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-      title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-    >
-      <span className="theme-toggle-track">
-        <span className="theme-toggle-thumb">
-          {theme === "dark" ? <FiMoon size={12} /> : <FiSun size={12} />}
-        </span>
-      </span>
-    </button>
-  );
-
   return (
     <>
       <nav className={`navbar ${scrolled ? "scrolled" : ""}`}>
@@ -77,7 +59,6 @@ export default function Navbar({ navigate }) {
             </ul>
 
             <div className="nav-right">
-              <ThemeToggle />
               <button className="nav-cta" onClick={() => go("/contact")}>
                 <span>Contact Us</span>
                 <span className="nav-cta-arrow"><FiArrowUpRight /></span>
@@ -95,7 +76,6 @@ export default function Navbar({ navigate }) {
         <div className="mobile-head">
           <img src={LOGO} alt="Infinite Holdings" style={{ height: 36 }} />
           <div className="mobile-head-actions">
-            <ThemeToggle className="theme-toggle-mobile" />
             <button className="mobile-close" onClick={() => setOpen(false)}><HiX size={22} /></button>
           </div>
         </div>

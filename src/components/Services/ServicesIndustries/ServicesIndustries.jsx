@@ -30,7 +30,7 @@ export default function ServicesIndustries() {
             <div className="pill" style={{ display: "inline-flex" }}>
               <span className="pill-dot" /> Industries Served
             </div>
-            <h2 className="section-title">Sectors we've <em>secured</em></h2>
+            <h2 className="section-title">Sectors we've <span>secured</span></h2>
             <p className="section-lead">
               Across three decades, our systems have been deployed in mission-critical environments — from financial institutions to oil rigs, classrooms to control rooms.
             </p>

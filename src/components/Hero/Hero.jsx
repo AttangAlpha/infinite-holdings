@@ -5,10 +5,10 @@ import { MdOutlineSecurity } from "react-icons/md";
 import "./Hero.css";
 
 const HERO_IMAGES = [
-  { src: "/images/heroCCTV.jpg", label: "CCTV Surveillance" },
+  { src: "/images/heroCCTV.webp", label: "CCTV Surveillance" },
   { src: "/images/heroMonitoring.webp", label: "Live Monitoring" },
-  { src: "/images/heroAccessControl.jpg", label: "Access Control" },
-  { src: "/images/heroFireExt.jpg", label: "Fire Safety" },
+  { src: "/images/heroAccessControl.webp", label: "Access Control" },
+  { src: "/images/heroFireExt.webp", label: "Fire Safety" },
 ];
 
 export default function Hero({ navigate }) {
