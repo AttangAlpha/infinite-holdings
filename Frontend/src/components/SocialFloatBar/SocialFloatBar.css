@@ -1,0 +1,82 @@
+.social-float-bar {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.social-float-btn {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  box-shadow: var(--shadow-lg);
+  transition: all 0.3s var(--ease);
+}
+
+.social-float-btn:hover {
+  transform: translateY(-3px) scale(1.06);
+  color: #fff;
+  border-color: transparent;
+}
+
+.social-linkedin:hover { background: #0a66c2; }
+.social-instagram:hover {
+  background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af, #515bd4);
+}
+.social-facebook:hover { background: #1877f2; }
+.social-whatsapp:hover { background: #25d366; }
+
+.social-float-tooltip {
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 100px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s var(--ease);
+}
+
+.social-float-btn:hover .social-float-tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+@media (max-width: 640px) {
+  .social-float-bar {
+    right: 16px;
+    bottom: 16px;
+    gap: 10px;
+  }
+
+  .social-float-btn {
+    width: 42px;
+    height: 42px;
+    font-size: 1rem;
+  }
+
+  /* Tooltips get in the way more than they help on touch screens */
+  .social-float-tooltip {
+    display: none;
+  }
+}
